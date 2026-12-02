@@ -47,7 +47,22 @@
  *
  * Verdict: A wins. Its turn is the sharpest, its angle the freshest, and its
  * voice the most wounded. The v1 weakness (doom only implied) is the thing
- * pass 2 will fix: make the plant say it is dying, without losing the turn.
+ * pass 2 fixes: a third sentence makes the plant say it is dying, without
+ * losing the turn.
+ *
+ * PASS 2 REVISION (final line):
+ *   "You watered the succulent twice this week. The succulent is plastic.
+ *    I am the one dying of thirst."
+ *   Keeps v1's setup and reveal, then adds a third short sentence
+ *   that fixes the documented weakness: doom is now explicit ("dying of
+ *   thirst"), the voice turns first-person ("I am the one"), and the
+ *   accusation lands directly on the owner. One more fix inside the same
+ *   pass: v1's first sentence already said "plastic succulent", which
+ *   spoiled the reveal — v2 says only "the succulent" there, so sentence 2
+ *   ("The succulent is plastic") lands as a real turn. Three-sentence
+ *   escalation — setup, reveal, doom — raises criterion (2) stakes without
+ *   costing (3) humor or (5) freshness, since the plastic-plant angle is
+ *   unchanged. 98 characters, inside the 1–140 gate.
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -55,7 +70,7 @@ import { join } from "node:path";
 
 // The chosen line — embedded, deterministic, no input, no network.
 const ENTRY =
-  "You watered the plastic succulent twice this week. The succulent is plastic.";
+  "You watered the succulent twice this week. The succulent is plastic. I am the one dying of thirst.";
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
